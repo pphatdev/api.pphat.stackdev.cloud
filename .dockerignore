@@ -1,0 +1,29 @@
+# Git
+.git
+.gitignore
+
+# Deno
+.deno
+
+# Environment
+.env
+.env.local
+
+# Documentation
+README.md
+*.md
+
+# IDE
+.vscode
+.idea
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Node (if any)
+node_modules/

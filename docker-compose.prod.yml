@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database - Production
+  postgres:
+    image: postgres:16-alpine
+    container_name: stackdev_postgres_prod
+    restart: always
+    environment:
+      POSTGRES_DB: ${DB_NAME:-stackdev}
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data_prod:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - stackdev_network_prod
+
+  # Deno API Application - Production
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: stackdev_api_prod
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      # Database Configuration
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      
+      # JWT Configuration
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET}
+      
+      # Server Configuration
+      PORT: 3000
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - stackdev_network_prod
+    # No volume mounts in production for security
+
+volumes:
+  postgres_data_prod:
+    driver: local
+
+networks:
+  stackdev_network_prod:
+    driver: bridge

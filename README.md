@@ -23,10 +23,43 @@ A RESTful API built with Deno, Hono, and PostgreSQL featuring complete authentic
 
 ## Prerequisites
 
+### Option 1: Docker (Recommended)
+- Docker Engine 20.10+
+- Docker Compose 2.0+
+
+### Option 2: Local Development
 - Deno 1.30 or higher
 - PostgreSQL 12 or higher
 
 ## Setup
+
+### 🐳 Docker Setup (Recommended)
+
+**Quick Start:**
+```bash
+# Start all services (API + PostgreSQL)
+docker-compose up -d
+
+# View logs
+docker-compose logs -f api
+
+# Stop services
+docker-compose down
+```
+
+**Production Deployment:**
+```bash
+# Copy and configure environment
+cp .env.docker .env
+# Edit .env with secure credentials
+
+# Start production services
+docker-compose -f docker-compose.prod.yml up -d
+```
+
+📖 See [DOCKER.md](./DOCKER.md) for complete Docker documentation.
+
+### 💻 Local Development Setup
 
 1. Clone the repository
 
