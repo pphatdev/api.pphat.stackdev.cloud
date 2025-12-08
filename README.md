@@ -23,43 +23,10 @@ A RESTful API built with Deno, Hono, and PostgreSQL featuring complete authentic
 
 ## Prerequisites
 
-### Option 1: Docker (Recommended)
-- Docker Engine 20.10+
-- Docker Compose 2.0+
-
-### Option 2: Local Development
 - Deno 1.30 or higher
 - PostgreSQL 12 or higher
 
 ## Setup
-
-### 🐳 Docker Setup (Recommended)
-
-**Quick Start:**
-```bash
-# Start all services (API + PostgreSQL)
-docker-compose up -d
-
-# View logs
-docker-compose logs -f api
-
-# Stop services
-docker-compose down
-```
-
-**Production Deployment:**
-```bash
-# Copy and configure environment
-cp .env.docker .env
-# Edit .env with secure credentials
-
-# Start production services
-docker-compose -f docker-compose.prod.yml up -d
-```
-
-📖 See [DOCKER.md](./DOCKER.md) for complete Docker documentation.
-
-### 💻 Local Development Setup
 
 1. Clone the repository
 
@@ -100,62 +67,37 @@ The database tables will be created automatically on first run.
 - `PUT /api/users/:id` - Update user (requires auth)
 - `DELETE /api/users/:id` - Delete user (requires auth)
 
-## API Examples
-
-### Register User
+## Ubuntu Setup Instructions
+1. Install Deno:
 ```bash
-curl -X POST http://localhost:3000/api/users \
-  -H "Content-Type: application/json" \
-  -d '{
-    "email": "user@example.com",
-    "password": "password123",
-    "name": "John Doe"
-  }'
+curl -fsSL https://deno.land/install.sh | sh
+export DENO_INSTALL="/home/your_username/.deno"
+export PATH="$DENO_INSTALL/bin:$PATH"
+
+# Create a symbolic link to make Deno globally accessible
+sudo ln -s ~/.deno/bin/deno /usr/local/bin/deno
+
+```
+2. Verify Deno installation:
+
+```bash
+which deno
+deno --version
 ```
 
-### Login
+3. Test it works:
+
 ```bash
-curl -X POST http://localhost:3000/api/auth/login \
-  -H "Content-Type: application/json" \
-  -d '{
-    "email": "user@example.com",
-    "password": "password123"
-  }'
+deno run -A /var/www/pphat/api.pphat.stackdev.cloud/src/server.ts
 ```
 
-### Get Current User
+4. Restart PM2:
 ```bash
-curl -X GET http://localhost:3000/api/users/me \
-  -H "Authorization: Bearer YOUR_ACCESS_TOKEN"
+sudo pm2 delete api.pphat.stackdev.cloud
+sudo pm2 start /var/www/pphat/api.pphat.stackdev.cloud/start.sh --name="api.pphat.stackdev.cloud" --interpreter bash
+sudo pm2 save
 ```
 
-### Refresh Token
-```bash
-curl -X POST http://localhost:3000/api/auth/refresh \
-  -H "Content-Type: application/json" \
-  -d '{
-    "refreshToken": "YOUR_REFRESH_TOKEN"
-  }'
-```
-
-### Update User
-```bash
-curl -X PUT http://localhost:3000/api/users/1 \
-  -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "name": "Jane Doe"
-  }'
-```
-
-### Logout
-```bash
-curl -X POST http://localhost:3000/api/auth/logout \
-  -H "Content-Type: application/json" \
-  -d '{
-    "refreshToken": "YOUR_REFRESH_TOKEN"
-  }'
-```
 
 ## Project Structure
 
@@ -215,4 +157,3 @@ curl -X POST http://localhost:3000/api/auth/logout \
 ## License
 
 MIT
-
