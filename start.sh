@@ -1,2 +1,4 @@
 #!/bin/bash
-deno run -A start
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$SCRIPT_DIR"
+deno run -A src/server.ts
