@@ -9,6 +9,11 @@ export const config = {
         database: env["DB_NAME"] || "stackdev",
         user: env["DB_USER"] || "postgres",
         password: env["DB_PASSWORD"] || "postgres",
+        tls: {
+            enabled: true,
+            enforce: false,
+            caCertificates: [],
+        },
     },
     jwt: {
         accessSecret: env["JWT_ACCESS_SECRET"] || "your-access-secret-key-change-in-production",
