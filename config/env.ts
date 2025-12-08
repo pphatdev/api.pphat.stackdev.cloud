@@ -10,7 +10,7 @@ export const config = {
         user: env["DB_USER"] || "postgres",
         password: env["DB_PASSWORD"] || "postgres",
         tls: {
-            enabled: true,
+            enabled: false,
             enforce: false,
             caCertificates: [],
         },
